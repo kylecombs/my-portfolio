@@ -17,5 +17,5 @@ export const ogImage = {
   url: canonicalUrl("/og-image.jpg"),
   width: "1200",
   height: "630",
-  alt: "The Kyle Combs KC monogram on a soft pastel gradient",
+  alt: "KC monogram beside the text Kyle Combs, Fullstack + Product Engineer",
 };
