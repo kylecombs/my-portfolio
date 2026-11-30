@@ -29,6 +29,8 @@ export interface ProjectMedia {
 }
 
 export interface Project {
+  /** The project page's URL: /projects/<slug>. Changing it breaks existing links. */
+  slug: string;
   title: string;
   context: string;
   year?: string;
@@ -278,6 +280,7 @@ export const selectedWorkCount = 8;
 // TODO: add `media` (short screen-capture video + poster) to each project as it's recorded
 export const projects: Project[] = [
   {
+    slug: "camp-booking-flow",
     title: "Experience Booking Flow",
     context: "CAMP",
     year: "2023–Present",
@@ -306,6 +309,7 @@ export const projects: Project[] = [
     link: { label: "Visit site", href: "https://camp.com/new-york-city/blueys-house" },
   },
   {
+    slug: "shopify-admin-pos-extensions",
     title: "Shopify Admin & POS Extensions",
     context: "CAMP",
     year: "2023–Present",
@@ -332,6 +336,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "wobble-coffee",
     title: "Wobble Coffee Co.",
     // TODO: confirm label and year
     context: "[Personal project · 2026]",
@@ -359,6 +364,7 @@ export const projects: Project[] = [
     link: { label: "Visit site", href: "https://wobblecoffee.com" },
   },
   {
+    slug: "retail-analytics-pipeline",
     title: "Retail Analytics Pipeline",
     context: "ALEX AND ANI",
     year: "2025–Present",
@@ -385,6 +391,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "ipfs-deploy-nfc-chips",
     title: "IPFS Deploy for NFC Chips",
     context: "Arx Research",
     year: "2023",
@@ -411,6 +418,7 @@ export const projects: Project[] = [
     link: { label: "Visit site", href: "https://arx.org" },
   },
   {
+    slug: "rexby-creator-tools",
     title: "Creator Tools & Map Editor",
     context: "Rexby",
     year: "2022",
@@ -438,6 +446,7 @@ export const projects: Project[] = [
     link: { label: "Visit site", href: "https://rexby.com" },
   },
   {
+    slug: "rexby-video-upload-pipeline",
     title: "Video Upload Pipeline",
     context: "Rexby",
     year: "2022",
@@ -464,6 +473,7 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "agent-coding-workflow",
     title: "Agent Coding Workflow",
     // TODO: confirm label and year
     context: "[Personal project · 2026]",
@@ -491,6 +501,7 @@ export const projects: Project[] = [
   },
   // Archive: shown on /projects only
   {
+    slug: "ora",
     title: "ORA",
     // TODO: confirm label and year
     context: "[Personal project · 2026]",
@@ -519,6 +530,7 @@ export const projects: Project[] = [
     link: { label: "Try it", href: "https://ora-fm.fly.dev/" },
   },
   {
+    slug: "browser-fm-synthesizer",
     title: "Browser FM Synthesizer",
     context: "Personal",
     year: "2021",

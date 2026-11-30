@@ -17,7 +17,11 @@ module.exports = {
     collect: {
       startServerCommand: "npm start",
       startServerReadyPattern: "remix-serve",
-      url: ["http://localhost:3000/", "http://localhost:3000/projects"],
+      url: [
+        "http://localhost:3000/",
+        "http://localhost:3000/projects",
+        "http://localhost:3000/projects/camp-booking-flow",
+      ],
       numberOfRuns: 3,
       settings: {
         // Headless Chrome in CI containers can't use the sandbox.

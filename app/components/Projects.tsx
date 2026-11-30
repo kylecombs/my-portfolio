@@ -6,6 +6,7 @@ import {
   useAnimate,
   useReducedMotion,
 } from "motion/react";
+import { Link } from "@remix-run/react";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import {
   companyLogos,
@@ -303,7 +304,12 @@ function ProjectCard({
             data-fade
             className="mt-6 font-neue-haas text-2xl font-medium text-dark-green sm:text-3xl"
           >
-            {p.title}
+            <Link
+              to={`/projects/${p.slug}`}
+              className="hover:underline hover:decoration-1 hover:underline-offset-4"
+            >
+              {p.title}
+            </Link>
             <span
               aria-hidden="true"
               className="drop-shadow-glow ml-2 inline-block text-xl opacity-0 transition-opacity duration-200 group-hover:opacity-100"
@@ -327,32 +333,43 @@ function ProjectCard({
             <Tags items={p.tags} />
           </div>
 
-          {p.link &&
-            (isPlaceholder(p.link.href) ? (
-              <p
-                data-fade
-                className="mt-6 font-neue-haas text-base text-gray-800"
+          <div data-fade className="mt-6 flex flex-wrap items-center gap-x-6">
+            <Link
+              to={`/projects/${p.slug}`}
+              className="group/details inline-flex min-h-11 items-center gap-2 font-neue-haas text-base font-medium text-dark-green"
+            >
+              Project details
+              <span
+                aria-hidden="true"
+                className="transition-transform duration-200 group-hover/details:translate-x-1"
               >
-                {p.link.label} {p.link.href}
-              </p>
-            ) : (
-              <a
-                data-fade
-                href={p.link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group/link mt-6 inline-flex min-h-11 items-center gap-2 self-start font-neue-haas text-base font-medium text-dark-green"
-              >
-                {p.link.label}
-                <span
-                  aria-hidden="true"
-                  className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                →
+              </span>
+              <span className="sr-only">: {p.title}</span>
+            </Link>
+            {p.link &&
+              (isPlaceholder(p.link.href) ? (
+                <p className="font-neue-haas text-base text-gray-800">
+                  {p.link.label} {p.link.href}
+                </p>
+              ) : (
+                <a
+                  href={p.link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group/link inline-flex min-h-11 items-center gap-2 font-neue-haas text-base font-medium text-dark-green"
                 >
-                  ↗
-                </span>
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-            ))}
+                  {p.link.label}
+                  <span
+                    aria-hidden="true"
+                    className="transition-transform duration-200 group-hover/link:-translate-y-0.5 group-hover/link:translate-x-0.5"
+                  >
+                    ↗
+                  </span>
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ))}
+          </div>
         </motion.div>
       </motion.article>
     </motion.li>
@@ -365,7 +382,7 @@ interface MediaCarouselProps {
 }
 
 // Native scroll-snap handles swipe; the buttons and dots scroll the same track.
-function MediaCarousel({ media, title }: MediaCarouselProps) {
+export function MediaCarousel({ media, title }: MediaCarouselProps) {
   const trackRef = useRef<HTMLUListElement>(null);
   const [current, setCurrent] = useState(0);
 
