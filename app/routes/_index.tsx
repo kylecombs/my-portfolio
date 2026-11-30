@@ -7,24 +7,17 @@ import { About } from "~/components/About";
 import { Experience } from "~/components/Experience";
 import { Contact } from "~/components/Contact";
 import { selectedWorkCount } from "~/data/portfolio";
+import { pageMeta } from "~/utils/meta";
+import { homeStructuredData } from "~/utils/structuredData";
 
 const title = "Kyle Combs — Fullstack & Product Engineer, NYC";
 const description =
   "Fullstack engineer seeking a full-time role (remote, hybrid or in person in NYC), also open to contracts: React frontends, Node and Rails APIs, Shopify apps, and dbt/Snowflake data pipelines.";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title },
-    { name: "description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    // TODO: add an OG image (1200×630) to /public and reference it here as og:image and twitter:image
-    { name: "twitter:card", content: "summary" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-  ];
-};
+export const meta: MetaFunction = () => [
+  ...pageMeta({ title, description, path: "/" }),
+  { "script:ld+json": homeStructuredData },
+];
 
 export default function Index() {
   return (

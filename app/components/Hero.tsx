@@ -137,6 +137,12 @@ export function Hero({ className = "" }: HeroProps) {
           </nav>
         </header>
 
+        {/* The visible tagline is styled text, so the page's main heading,
+            which search engines and screen readers use, names Kyle instead. */}
+        <h1 className="sr-only">
+          Kyle Combs — Fullstack &amp; Product Engineer
+        </h1>
+
         <div className="flex flex-1 flex-col justify-center gap-7 py-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-6 lg:pb-10 lg:pt-0">
           <div
             style={delay(0.4)}
@@ -147,7 +153,7 @@ export function Hero({ className = "" }: HeroProps) {
               <strong>software</strong>
               <span className="outlined-text">should</span>
             </p>
-            <h1 className="drop-shadow-glow mb-6 mt-11 flex flex-col font-script text-[clamp(6rem,34vw,9rem)] font-light leading-[0.72] lg:m-0 lg:block lg:whitespace-nowrap lg:text-[min(16vw,14.5rem)] lg:leading-[0.95]">
+            <p className="drop-shadow-glow mb-6 mt-11 flex flex-col font-script text-[clamp(6rem,34vw,9rem)] font-light leading-[0.72] lg:m-0 lg:block lg:whitespace-nowrap lg:text-[min(16vw,14.5rem)] lg:leading-[0.95]">
               <span>Feel</span>{" "}
               <span className="pl-14 lg:pl-0">
                 good
@@ -158,7 +164,7 @@ export function Hero({ className = "" }: HeroProps) {
                   ☺︎
                 </span>
               </span>
-            </h1>
+            </p>
           </div>
 
           <div
