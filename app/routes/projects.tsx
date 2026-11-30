@@ -1,18 +1,14 @@
 import type { MetaFunction } from "@remix-run/node";
 import { Projects } from "~/components/Projects";
-import { canonicalUrl } from "~/utils/siteUrl";
+import { pageMeta } from "~/utils/meta";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title: "Projects - Kyle Combs" },
-    { tagName: "link", rel: "canonical", href: canonicalUrl("/projects") },
-    {
-      name: "description",
-      content:
-        "Work by Kyle Combs: Shopify storefronts and extensions, reservations and ticketing, analytics pipelines, AI coding workflows, and more.",
-    },
-  ];
-};
+export const meta: MetaFunction = () =>
+  pageMeta({
+    title: "Projects — Kyle Combs",
+    description:
+      "Work by Kyle Combs: Shopify storefronts and extensions, reservations and ticketing, analytics pipelines, AI coding workflows, and more.",
+    path: "/projects",
+  });
 
 export default function ProjectsPage() {
   return (

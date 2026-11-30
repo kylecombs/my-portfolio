@@ -7,32 +7,14 @@ import { About } from "~/components/About";
 import { Experience } from "~/components/Experience";
 import { Contact } from "~/components/Contact";
 import { selectedWorkCount } from "~/data/portfolio";
-import { canonicalUrl, ogImage } from "~/utils/siteUrl";
+import { pageMeta } from "~/utils/meta";
 
 const title = "Kyle Combs — Fullstack & Product Engineer, NYC";
 const description =
   "Fullstack engineer seeking a full-time role (remote, hybrid or in person in NYC), also open to contracts: React frontends, Node and Rails APIs, Shopify apps, and dbt/Snowflake data pipelines.";
 
-export const meta: MetaFunction = () => {
-  return [
-    { title },
-    { name: "description", content: description },
-    { tagName: "link", rel: "canonical", href: canonicalUrl("/") },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: canonicalUrl("/") },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:image", content: ogImage.url },
-    { property: "og:image:width", content: ogImage.width },
-    { property: "og:image:height", content: ogImage.height },
-    { property: "og:image:alt", content: ogImage.alt },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: ogImage.url },
-    { name: "twitter:image:alt", content: ogImage.alt },
-  ];
-};
+export const meta: MetaFunction = () =>
+  pageMeta({ title, description, path: "/" });
 
 export default function Index() {
   return (
