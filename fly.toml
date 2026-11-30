@@ -1,4 +1,4 @@
-# fly.toml app configuration file generated for kyle-combs-portfolio on 2026-11-13T01:46:01Z
+# fly.toml app configuration file generated for kyle-combs-portfolio on 2026-11-13T07:18:11-05:00
 #
 # See https://docs.fly.io/reference/configuration for information about how to use this file.
 #
@@ -6,11 +6,12 @@
 app = 'kyle-combs-portfolio'
 primary_region = 'ord'
 
-[build]
 [http_service]
-  internal_port = 8080
+  internal_port = 3000
   force_https = true
-  auto_stop_machines = 'stop'
+  # Suspend rather than stop when idle: the next visit resumes the machine
+  # from a memory snapshot instead of cold-booting it and restarting Node.
+  auto_stop_machines = 'suspend'
   auto_start_machines = true
   min_machines_running = 0
   processes = ['app']

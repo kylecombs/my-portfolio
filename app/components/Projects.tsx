@@ -110,6 +110,15 @@ function ProjectCard({
   useLayoutEffect(() => {
     if (prevExpanded.current === expanded) return;
     prevExpanded.current = expanded;
+    // The outgoing media isn't layout-corrected, so the card's resize would
+    // stretch or squish it; hide it before the first frame of the resize.
+    // A quick toggle back can revive a hidden one, so show the incoming media.
+    scope.current
+      .querySelectorAll<HTMLElement>("[data-media]")
+      .forEach((el) => {
+        const outgoing = el.dataset.media !== (expanded ? "carousel" : "thumb");
+        el.style.visibility = outgoing ? "hidden" : "";
+      });
     const items = scope.current.querySelectorAll<HTMLElement>("[data-fade]");
     items.forEach((el) => (el.style.opacity = "0"));
     animate(
@@ -141,7 +150,8 @@ function ProjectCard({
   return (
     <motion.li
       layout
-      className={`md:[order:var(--order)] ${expanded ? "md:col-span-2" : ""}`}
+      // Phones: an open card bleeds past the page padding (px-4) to the screen edges.
+      className={`md:[order:var(--order)] ${expanded ? "max-sm:-mx-4 md:col-span-2" : ""}`}
       style={{ "--order": order } as React.CSSProperties}
       variants={{
         hidden: { opacity: 0, y: 32 },
@@ -157,7 +167,7 @@ function ProjectCard({
     >
       <motion.article
         ref={scope}
-        className="group relative flex h-full flex-col border border-dark-green/20 bg-white/25 p-6 backdrop-blur-md transition-colors duration-300 hover:border-dark-green/50 hover:bg-white/40 sm:p-8"
+        className={`group relative flex h-full flex-col border ${expanded ? "max-sm:border-x-0" : ""} border-dark-green/20 bg-white/25 p-6 backdrop-blur-md transition-colors duration-300 hover:border-dark-green/50 hover:bg-white/40 sm:p-8`}
         whileHover={expanded ? undefined : { y: -6 }}
         transition={{ type: "spring", stiffness: 300, damping: 20 }}
       >
@@ -214,7 +224,7 @@ function ProjectCard({
                   className="-my-2 -mr-2 ml-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-dark-green transition-colors hover:bg-dark-green/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-green"
                 >
                   <span data-fade className="inline-flex">
-                    <motion.svg
+                    <svg
                       viewBox="0 0 24 24"
                       className="h-5 w-5"
                       fill="none"
@@ -223,11 +233,16 @@ function ProjectCard({
                       strokeLinecap="round"
                       strokeLinejoin="round"
                       aria-hidden="true"
-                      animate={{ rotate: expanded ? 180 : 0 }}
-                      transition={{ duration: 0.4, ease }}
                     >
-                      <path d="M7 17 17 7M9 7h8v8" />
-                    </motion.svg>
+                      {/* Expand: arrows out to opposite corners; collapse: arrows in. */}
+                      <path
+                        d={
+                          expanded
+                            ? "M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"
+                            : "M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"
+                        }
+                      />
+                    </svg>
                   </span>
                 </motion.button>
               )}
@@ -240,27 +255,42 @@ function ProjectCard({
             {p.media && (
               <motion.div
                 key={expanded ? "carousel" : "thumb"}
+                data-media={expanded ? "carousel" : "thumb"}
                 id={mediaId}
                 className="mt-6"
                 initial={{ opacity: 0, y: 8 }}
                 animate={{
                   opacity: 1,
                   y: 0,
-                  transition: { duration: 0.4, delay: 0.4, ease },
+                  transition: { duration: 0.4, delay: 0.55, ease }, // after the layout spring
                 }}
                 exit={{ opacity: 0, transition: { duration: 0.05 } }}
               >
                 {expanded ? (
                   <MediaCarousel media={p.media} title={p.title} />
                 ) : (
-                  <div className="overflow-hidden border border-dark-green/20">
-                    <img
-                      src={p.media[0].poster}
+                  <div className="relative overflow-hidden border border-dark-green/20">
+                    <FadeImg
+                      src={p.media[0].thumb ?? p.media[0].poster}
                       alt={p.media[0].alt}
-                      loading="lazy"
-                      draggable={false}
-                      className="h-40 w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none sm:h-48"
+                      className="h-40 w-full object-cover transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.03] motion-reduce:transition-none sm:h-48"
                     />
+                    {p.media[0].type === "video" && (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 flex items-center justify-end pr-[9%]"
+                      >
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-dark-green/80 text-white shadow-lg backdrop-blur-sm transition-transform duration-300 group-hover:scale-110 motion-reduce:transition-none">
+                          <svg
+                            viewBox="0 0 24 24"
+                            className="ml-0.5 h-6 w-6"
+                            fill="currentColor"
+                          >
+                            <path d="M8 5.5v13l11-6.5z" />
+                          </svg>
+                        </span>
+                      </span>
+                    )}
                   </div>
                 )}
               </motion.div>
@@ -278,7 +308,7 @@ function ProjectCard({
               aria-hidden="true"
               className="drop-shadow-glow ml-2 inline-block text-xl opacity-0 transition-opacity duration-200 group-hover:opacity-100"
             >
-              ☺
+              ☺︎
             </span>
           </h3>
 
@@ -366,8 +396,10 @@ function MediaCarousel({ media, title }: MediaCarouselProps) {
       role="region"
       aria-roledescription="carousel"
       aria-label={`${title} media`}
+      // Phones: bleed past the card padding (p-6); the open card already spans the screen.
+      className="-mx-6 sm:mx-0"
     >
-      <div className="relative overflow-hidden border border-dark-green/20">
+      <div className="relative overflow-hidden border-y border-dark-green/20 sm:border">
         <ul
           ref={trackRef}
           onScroll={onScroll}
@@ -434,9 +466,46 @@ function MediaCarousel({ media, title }: MediaCarouselProps) {
   );
 }
 
+/** Lazy image over a pulsing placeholder (in its own reserved box), faded in once decoded. */
+function FadeImg({ className, ...props }: { src: string; alt: string; className: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <>
+      {!loaded && (
+        <span aria-hidden="true" className="absolute inset-0 bg-dark-green/10 motion-safe:animate-pulse" />
+      )}
+      <img
+        {...props}
+        // Cached images can finish before React attaches onLoad.
+        ref={(el) => { if (el?.complete && el.naturalWidth) setLoaded(true); }}
+        onLoad={() => setLoaded(true)}
+        loading="lazy"
+        decoding="async"
+        draggable={false}
+        className={`relative ${className} ${loaded ? "opacity-100" : "opacity-0"}`}
+      />
+    </>
+  );
+}
+
 function MediaSlide({ media }: { media: Media }) {
   const video = useRef<HTMLVideoElement>(null);
   const reduceMotion = useReducedMotion();
+  // Browsers only autoplay muted video, so sound is opt-in.
+  const [muted, setMuted] = useState(true);
+  const [playing, setPlaying] = useState(false);
+  // Read on the first render (slides only mount client-side, on expand) so phones never start the desktop cut.
+  const [phone, setPhone] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches
+  );
+  useEffect(() => {
+    const q = window.matchMedia("(max-width: 639px)"); // below Tailwind's sm
+    const on = () => setPhone(q.matches);
+    on();
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
+  const cut = (phone && media.mobile) || media;
 
   // Played from here rather than via autoPlay, so reduced-motion visitors never
   // see it start; for them the poster stays up as a still.
@@ -450,27 +519,78 @@ function MediaSlide({ media }: { media: Media }) {
     } else {
       v.play().catch(() => {});
     }
-  }, [reduceMotion]);
+  }, [reduceMotion, cut.src]);
 
-  return media.type === "video" ? (
-    <video
-      ref={video}
-      src={media.src}
-      poster={media.poster}
-      muted
-      loop
-      playsInline
-      preload="metadata"
-      aria-label={media.alt}
-      className="aspect-video w-full object-cover"
-    />
-  ) : (
-    <img
-      src={media.src}
-      alt={media.alt}
-      loading="lazy"
-      draggable={false}
-      className="aspect-video w-full object-cover"
-    />
+  if (media.type !== "video")
+    return (
+      <div className="relative">
+        <FadeImg
+          src={media.src}
+          alt={media.alt}
+          className="aspect-video w-full object-cover transition-opacity duration-500"
+        />
+      </div>
+    );
+
+  // Reduced motion never plays: the poster is the content, so nothing is loading.
+  const loading = !playing && !reduceMotion;
+  return (
+    <div className="relative" aria-busy={loading}>
+      <video
+        ref={video}
+        src={cut.src}
+        poster={cut.poster}
+        muted={muted}
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={media.alt}
+        onPlaying={() => setPlaying(true)}
+        onWaiting={() => setPlaying(false)}
+        className={`${cut === media ? "aspect-video w-full" : "mx-auto block aspect-[9/16]"} bg-dark-green/10 object-cover`}
+        // The 9:16 cut fills the width, but no taller than the screen.
+        style={cut === media ? undefined : { width: "min(100%, calc(94svh * 9 / 16))" }}
+      />
+      <AnimatePresence>
+        {loading && (
+          <motion.span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex items-center justify-center"
+            initial={{ opacity: 0 }}
+            // Delayed so a fast or cached video never flashes a spinner.
+            animate={{ opacity: 1, transition: { delay: 0.4, duration: 0.3 } }}
+            exit={{ opacity: 0, transition: { duration: 0.2 } }}
+          >
+            <span className="h-12 w-12 animate-spin rounded-full border-[3px] border-white/40 border-t-dark-green shadow-lg" />
+          </motion.span>
+        )}
+      </AnimatePresence>
+      {media.audio && (
+      <button
+        type="button"
+        onClick={() => setMuted((m) => !m)}
+        aria-label={muted ? "Unmute video" : "Mute video"}
+        className="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/70 text-dark-green backdrop-blur-sm transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-dark-green"
+      >
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className="h-5 w-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M11 5 6 9H2v6h4l5 4V5z" fill="currentColor" />
+          {muted ? (
+            <path d="m22 9-6 6m0-6 6 6" />
+          ) : (
+            <path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14" />
+          )}
+        </svg>
+      </button>
+      )}
+    </div>
   );
 }

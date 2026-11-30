@@ -13,7 +13,7 @@ interface HeroProps {
 }
 
 const nav = [
-  { label: "Services", href: "#services" },
+  { label: "Skills", href: "#services" },
   { label: "Work", href: "#work" },
   { label: "About", href: "#about" },
 ];
@@ -107,7 +107,7 @@ export function Hero({ className = "" }: HeroProps) {
                 >
                   <span className="h-1.5 w-1.5 rounded-full bg-dark-green transition-opacity duration-200 group-hover:opacity-0 group-focus-visible:opacity-0" />
                   <span className="drop-shadow-glow absolute text-[1.25rem] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                    ☺
+                    ☺︎
                   </span>
                 </span>
                 {item.label}
@@ -129,13 +129,19 @@ export function Hero({ className = "" }: HeroProps) {
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-dark-green transition-opacity duration-200 group-hover:opacity-0 group-focus-visible:opacity-0" />
                 <span className="drop-shadow-glow absolute text-[1.25rem] opacity-0 transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100">
-                  ☺
+                  ☺︎
                 </span>
               </span>
               Get in touch
             </Link>
           </nav>
         </header>
+
+        {/* The visible tagline is styled text, so the page's main heading,
+            which search engines and screen readers use, names Kyle instead. */}
+        <h1 className="sr-only">
+          Kyle Combs — Fullstack &amp; Product Engineer
+        </h1>
 
         <div className="flex flex-1 flex-col justify-center gap-7 py-8 lg:grid lg:grid-cols-12 lg:items-end lg:gap-x-6 lg:pb-10 lg:pt-0">
           <div
@@ -147,7 +153,7 @@ export function Hero({ className = "" }: HeroProps) {
               <strong>software</strong>
               <span className="outlined-text">should</span>
             </p>
-            <h1 className="drop-shadow-glow mb-6 mt-11 flex flex-col font-script text-[clamp(6rem,34vw,9rem)] font-light leading-[0.72] lg:m-0 lg:block lg:whitespace-nowrap lg:text-[min(16vw,14.5rem)] lg:leading-[0.95]">
+            <p className="drop-shadow-glow mb-6 mt-11 flex flex-col font-script text-[clamp(6rem,34vw,9rem)] font-light leading-[0.72] lg:m-0 lg:block lg:whitespace-nowrap lg:text-[min(16vw,14.5rem)] lg:leading-[0.95]">
               <span>Feel</span>{" "}
               <span className="pl-14 lg:pl-0">
                 good
@@ -155,10 +161,10 @@ export function Hero({ className = "" }: HeroProps) {
                   aria-hidden="true"
                   className="ml-4 align-baseline font-neue-haas text-[1.375rem] lg:text-[2rem]"
                 >
-                  ☺
+                  ☺︎
                 </span>
               </span>
-            </h1>
+            </p>
           </div>
 
           <div
@@ -174,7 +180,7 @@ export function Hero({ className = "" }: HeroProps) {
                 onClick={scrollToSection}
                 className="flex min-h-[3.25rem] items-center justify-center whitespace-nowrap rounded-full bg-dark-green px-6 font-medium text-[#f5f5f5] transition-opacity hover:opacity-90 lg:min-h-12 lg:text-[0.9375rem]"
               >
-                Start a project
+                Get in touch
               </Link>
               <Link
                 to="#work"
@@ -226,7 +232,7 @@ export function Hero({ className = "" }: HeroProps) {
           <Link
             to="#services"
             onClick={scrollToSection}
-            aria-label="Scroll to Services"
+            aria-label="Scroll to Skills"
             className="hidden min-h-11 items-center gap-3 text-[0.6875rem] uppercase tracking-[0.2em] text-[#3d5a4d] transition-colors hover:text-dark-green lg:flex"
           >
             Scroll

@@ -1,5 +1,7 @@
 node_modules
-
-/.cache
-/build
+video
+build
+.cache
+.git
 .env
+.superpowers
