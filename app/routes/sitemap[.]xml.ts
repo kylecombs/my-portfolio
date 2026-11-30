@@ -1,10 +1,8 @@
-import type { LoaderFunctionArgs } from "@remix-run/node";
-import { getSiteUrl, sitemapPaths } from "~/utils/siteUrl";
+import { canonicalUrl, sitemapPaths } from "~/utils/siteUrl";
 
-export function loader({ request }: LoaderFunctionArgs) {
-  const origin = getSiteUrl(request);
+export function loader() {
   const urls = sitemapPaths
-    .map((path) => `  <url>\n    <loc>${origin}${path}</loc>\n  </url>`)
+    .map((path) => `  <url>\n    <loc>${canonicalUrl(path)}</loc>\n  </url>`)
     .join("\n");
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,16 +1,12 @@
-// The site's public origin, e.g. "https://kylecombs.com".
-//
-// SITE_URL wins when it's set. Otherwise the origin comes from the request,
-// using the X-Forwarded-* headers that Fly's proxy adds: remix-serve sees
-// plain http:// behind the proxy even though visitors use https://.
-export function getSiteUrl(request: Request): string {
-  const fromEnv = process.env.SITE_URL;
-  if (fromEnv) return fromEnv.replace(/\/+$/, "");
+// The site's public origin. Canonical URLs, robots.txt and the sitemap all
+// use it, so search engines index kyledavidcombs.com and not the fly.dev
+// hostname. Route meta functions also run in the browser, so this is a
+// constant rather than an environment variable.
+export const SITE_URL = "https://kyledavidcombs.com";
 
-  const url = new URL(request.url);
-  const proto = request.headers.get("x-forwarded-proto")?.split(",")[0].trim();
-  const host = request.headers.get("x-forwarded-host") ?? url.host;
-  return `${proto || url.protocol.replace(":", "")}://${host}`;
+// The absolute URL of a path on the site, e.g. canonicalUrl("/projects").
+export function canonicalUrl(path: string): string {
+  return `${SITE_URL}${path}`;
 }
 
 // Pages to list in sitemap.xml. Add a path here when you add a page route.

@@ -7,6 +7,7 @@ import { About } from "~/components/About";
 import { Experience } from "~/components/Experience";
 import { Contact } from "~/components/Contact";
 import { selectedWorkCount } from "~/data/portfolio";
+import { canonicalUrl } from "~/utils/siteUrl";
 
 const title = "Kyle Combs — Fullstack & Product Engineer, NYC";
 const description =
@@ -16,6 +17,7 @@ export const meta: MetaFunction = () => {
   return [
     { title },
     { name: "description", content: description },
+    { tagName: "link", rel: "canonical", href: canonicalUrl("/") },
     { property: "og:type", content: "website" },
     { property: "og:title", content: title },
     { property: "og:description", content: description },

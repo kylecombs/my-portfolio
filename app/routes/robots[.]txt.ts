@@ -1,12 +1,11 @@
-import type { LoaderFunctionArgs } from "@remix-run/node";
-import { getSiteUrl } from "~/utils/siteUrl";
+import { SITE_URL } from "~/utils/siteUrl";
 
-export function loader({ request }: LoaderFunctionArgs) {
+export function loader() {
   const body = [
     "User-agent: *",
     "Allow: /",
     "",
-    `Sitemap: ${getSiteUrl(request)}/sitemap.xml`,
+    `Sitemap: ${SITE_URL}/sitemap.xml`,
     "",
   ].join("\n");
 

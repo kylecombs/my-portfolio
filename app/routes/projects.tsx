@@ -1,9 +1,11 @@
 import type { MetaFunction } from "@remix-run/node";
 import { Projects } from "~/components/Projects";
+import { canonicalUrl } from "~/utils/siteUrl";
 
 export const meta: MetaFunction = () => {
   return [
     { title: "Projects - Kyle Combs" },
+    { tagName: "link", rel: "canonical", href: canonicalUrl("/projects") },
     {
       name: "description",
       content:
