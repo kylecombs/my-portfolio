@@ -11,3 +11,11 @@ export function canonicalUrl(path: string): string {
 
 // Pages to list in sitemap.xml. Add a path here when you add a page route.
 export const sitemapPaths = ["/", "/projects"];
+
+// The link-preview image for social sites and chat apps (public/og-image.jpg).
+export const ogImage = {
+  url: canonicalUrl("/og-image.jpg"),
+  width: "1200",
+  height: "630",
+  alt: "The Kyle Combs KC monogram on a soft pastel gradient",
+};

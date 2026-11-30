@@ -7,7 +7,7 @@ import { About } from "~/components/About";
 import { Experience } from "~/components/Experience";
 import { Contact } from "~/components/Contact";
 import { selectedWorkCount } from "~/data/portfolio";
-import { canonicalUrl } from "~/utils/siteUrl";
+import { canonicalUrl, ogImage } from "~/utils/siteUrl";
 
 const title = "Kyle Combs — Fullstack & Product Engineer, NYC";
 const description =
@@ -19,12 +19,18 @@ export const meta: MetaFunction = () => {
     { name: "description", content: description },
     { tagName: "link", rel: "canonical", href: canonicalUrl("/") },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: canonicalUrl("/") },
     { property: "og:title", content: title },
     { property: "og:description", content: description },
-    // TODO: add an OG image (1200×630) to /public and reference it here as og:image and twitter:image
-    { name: "twitter:card", content: "summary" },
+    { property: "og:image", content: ogImage.url },
+    { property: "og:image:width", content: ogImage.width },
+    { property: "og:image:height", content: ogImage.height },
+    { property: "og:image:alt", content: ogImage.alt },
+    { name: "twitter:card", content: "summary_large_image" },
     { name: "twitter:title", content: title },
     { name: "twitter:description", content: description },
+    { name: "twitter:image", content: ogImage.url },
+    { name: "twitter:image:alt", content: ogImage.alt },
   ];
 };
 
